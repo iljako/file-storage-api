@@ -8,14 +8,16 @@ import javax.servlet.annotation.WebListener;
 
 @WebListener
 public class FlywayInitializer implements ServletContextListener {
-    public final String DB_URL = "jdbc:postgresql://localhost:5432/file_storage";
-    public final String DB_USER = "postgres";
-    public final String DB_PWD = "postgres";
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         Flyway flyway = Flyway.configure()
-                .dataSource(DB_URL, DB_USER, DB_PWD)
+                .dataSource(
+                        DatabaseConfig.getProperty("db.url"),
+                        DatabaseConfig.getProperty("db.user"),
+                        DatabaseConfig.getProperty("db.password")
+                )
+                .locations("classpath:db/migration")
                 .load();
         flyway.migrate();
     }

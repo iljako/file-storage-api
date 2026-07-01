@@ -19,8 +19,9 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
         <postgresql.version>42.6.0</postgresql.version>
-        <hibernate.version>6.4.4.Final</hibernate.version>
-        <flyway.version>10.10.0</flyway.version>
+        <hibernate.version>5.6.15.Final</hibernate.version>
+        <flyway.version>9.22.3</flyway.version>
+        <jackson.version>2.15.3</jackson.version>
     </properties>
 
     <dependencies>
@@ -37,8 +38,9 @@
             <version>${postgresql.version}</version>
         </dependency>
 
+        <!-- Hibernate 5.6 с поддержкой javax.persistence -->
         <dependency>
-            <groupId>org.hibernate.orm</groupId>
+            <groupId>org.hibernate</groupId>
             <artifactId>hibernate-core</artifactId>
             <version>${hibernate.version}</version>
         </dependency>
@@ -48,16 +50,11 @@
             <artifactId>flyway-core</artifactId>
             <version>${flyway.version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-database-postgresql</artifactId>
-            <version>${flyway.version}</version>
-        </dependency>
 
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.15.3</version>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
 

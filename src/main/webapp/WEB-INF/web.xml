@@ -10,4 +10,31 @@
         <listener-class>com.ilja.filestorage.util.FlywayInitializer</listener-class>
     </listener>
 
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>com.ilja.filestorage.api.v1.RESTUser</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/api/users/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>FileServlet</servlet-name>
+        <servlet-class>com.ilja.filestorage.api.v1.RESTFile</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>FileServlet</servlet-name>
+        <url-pattern>/api/files/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EventServlet</servlet-name>
+        <servlet-class>com.ilja.filestorage.api.v1.RESTEvent</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EventServlet</servlet-name>
+        <url-pattern>/api/events/*</url-pattern>
+    </servlet-mapping>
+
 </web-app>

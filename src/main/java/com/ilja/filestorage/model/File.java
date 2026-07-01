@@ -1,6 +1,6 @@
 package com.ilja.filestorage.model;
 
-import jakarta.persistence.*;
+import javax.persistence.*;
 
 @Entity
 @Table(name = "files")
