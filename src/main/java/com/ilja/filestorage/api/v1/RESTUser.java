@@ -11,8 +11,16 @@ import java.io.IOException;
 import java.util.List;
 
 public class RESTUser extends HttpServlet {
-    private final UserService userService = new UserService();
+    private final UserService userService;
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    public RESTUser() {
+        this.userService = new UserService();
+    }
+
+    RESTUser(UserService userService) {
+        this.userService = userService;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {

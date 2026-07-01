@@ -11,8 +11,16 @@ import java.io.IOException;
 import java.util.List;
 
 public class RESTEvent extends HttpServlet {
-    private final EventService eventService = new EventService();
+    private final EventService eventService;
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    public RESTEvent() {
+        this.eventService = new EventService();
+    }
+
+    RESTEvent(EventService eventService) {
+        this.eventService = eventService;
+    }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {

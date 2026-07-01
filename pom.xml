@@ -22,13 +22,43 @@
         <hibernate.version>5.6.15.Final</hibernate.version>
         <flyway.version>9.22.3</flyway.version>
         <jackson.version>2.15.3</jackson.version>
+        <junit.version>5.11.0</junit.version>
+        <mockito.version>5.14.2</mockito.version>
+        <byte-buddy.version>1.15.4</byte-buddy.version>
+        <javax.version>4.0.1</javax.version>
     </properties>
 
     <dependencies>
         <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>${byte-buddy.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
-            <version>4.0.1</version>
+            <version>${javax.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -38,7 +68,6 @@
             <version>${postgresql.version}</version>
         </dependency>
 
-        <!-- Hibernate 5.6 с поддержкой javax.persistence -->
         <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-core</artifactId>
@@ -67,6 +96,14 @@
                 <configuration>
                     <path>/</path>
                     <port>8080</port>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
                 </configuration>
             </plugin>
         </plugins>
